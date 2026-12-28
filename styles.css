@@ -1744,19 +1744,19 @@ footer p {
 
 /* Cinematic dark responsive refresh */
 :root {
-    --night: #090b10;
-    --night-2: #10131c;
-    --charcoal: #171b24;
+    --night: #071a2b;
+    --night-2: #0c2638;
+    --charcoal: #14384b;
     --panel: rgba(255, 255, 255, 0.075);
     --panel-strong: rgba(255, 255, 255, 0.12);
-    --text-bright: #f8f3e7;
-    --text-soft: #d7d0c2;
-    --text-muted-dark: #a9adad;
-    --champagne: #d7b56d;
-    --copper: #b46b49;
-    --emerald: #41b883;
-    --wine: #7a2745;
-    --glass-line: rgba(248, 243, 231, 0.16);
+    --text-bright: #f1fbff;
+    --text-soft: #c9e0e8;
+    --text-muted-dark: #afc8d1;
+    --champagne: #61dfcb;
+    --copper: #3c9fc4;
+    --emerald: #78d6a8;
+    --wine: #526bc7;
+    --glass-line: rgba(208, 242, 249, 0.18);
     --dark-shadow: 0 24px 70px rgba(0, 0, 0, 0.36);
 }
 
@@ -1767,8 +1767,8 @@ html {
 body {
     color: var(--text-bright);
     background:
-        linear-gradient(115deg, rgba(9, 11, 16, 0.98) 0%, rgba(23, 27, 36, 0.97) 48%, rgba(20, 11, 18, 0.98) 100%),
-        conic-gradient(from 210deg at 18% 22%, rgba(215, 181, 109, 0.2), transparent 22%, rgba(65, 184, 131, 0.14), transparent 58%, rgba(122, 39, 69, 0.18), transparent 82%);
+        linear-gradient(115deg, rgba(7, 26, 43, 0.98) 0%, rgba(12, 38, 56, 0.97) 48%, rgba(9, 35, 44, 0.98) 100%),
+        conic-gradient(from 210deg at 18% 22%, rgba(97, 223, 203, 0.2), transparent 22%, rgba(120, 214, 168, 0.14), transparent 58%, rgba(60, 159, 196, 0.18), transparent 82%);
     background-attachment: fixed;
 }
 
@@ -1831,13 +1831,13 @@ nav {
     padding: 118px max(24px, calc((100vw - 1200px) / 2)) 74px;
     gap: clamp(2.5rem, 7vw, 6rem);
     background:
-        linear-gradient(128deg, rgba(9, 11, 16, 0.96), rgba(18, 22, 31, 0.92) 54%, rgba(46, 19, 29, 0.92)),
-        linear-gradient(42deg, rgba(215, 181, 109, 0.18), transparent 34%, rgba(65, 184, 131, 0.12) 72%, transparent);
+        linear-gradient(128deg, rgba(7, 26, 43, 0.96), rgba(12, 38, 56, 0.92) 54%, rgba(11, 48, 57, 0.92)),
+        linear-gradient(42deg, rgba(97, 223, 203, 0.18), transparent 34%, rgba(120, 214, 168, 0.12) 72%, transparent);
 }
 
 .hero::after {
     background:
-        linear-gradient(90deg, rgba(215, 181, 109, 0.16), transparent 24%, transparent 76%, rgba(65, 184, 131, 0.13)),
+        linear-gradient(90deg, rgba(97, 223, 203, 0.16), transparent 24%, transparent 76%, rgba(120, 214, 168, 0.13)),
         repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 110px);
     animation: sheenMove 12s ease-in-out infinite alternate;
 }
@@ -1855,7 +1855,7 @@ nav {
     font-size: clamp(2.65rem, 7vw, 5.8rem);
     line-height: 0.98;
     margin-bottom: 1.25rem;
-    background: linear-gradient(135deg, #ffffff 0%, #f2dfaa 52%, #b9f0d3 100%);
+    background: linear-gradient(135deg, #ffffff 0%, #baf5ee 52%, #b9f0d3 100%);
     -webkit-background-clip: text;
     background-clip: text;
     animation: titleReveal 0.9s ease-out both;
@@ -1970,8 +1970,22 @@ nav {
 .skills,
 .experience,
 .education {
-    background: transparent;
+    background: linear-gradient(135deg, rgba(12, 48, 66, 0.82), rgba(8, 34, 52, 0.88));
     padding: clamp(64px, 8vw, 105px) 0;
+}
+
+.skills,
+.education {
+    background: linear-gradient(135deg, rgba(8, 34, 52, 0.9), rgba(10, 43, 56, 0.86));
+}
+
+.about,
+.skills,
+.projects,
+.experience,
+.education,
+.contact {
+    transition: background 0.8s ease, box-shadow 0.8s ease;
 }
 
 .about::before,
@@ -2090,8 +2104,8 @@ nav {
 
 .contact {
     background:
-        linear-gradient(135deg, rgba(9, 11, 16, 0.97), rgba(30, 20, 27, 0.95)),
-        linear-gradient(42deg, rgba(215, 181, 109, 0.16), transparent 38%, rgba(65, 184, 131, 0.12));
+        linear-gradient(135deg, rgba(7, 26, 43, 0.97), rgba(10, 43, 56, 0.95)),
+        linear-gradient(42deg, rgba(97, 223, 203, 0.16), transparent 38%, rgba(120, 214, 168, 0.12));
 }
 
 .contact-form input,
@@ -2120,8 +2134,8 @@ footer {
 
 .projects {
     background:
-        linear-gradient(135deg, rgba(9, 11, 16, 0.96), rgba(21, 24, 32, 0.94) 54%, rgba(38, 18, 26, 0.94)),
-        linear-gradient(42deg, rgba(215, 181, 109, 0.16), transparent 36%, rgba(65, 184, 131, 0.12));
+        linear-gradient(135deg, rgba(7, 26, 43, 0.96), rgba(10, 39, 57, 0.94) 54%, rgba(10, 48, 54, 0.94)),
+        linear-gradient(42deg, rgba(97, 223, 203, 0.16), transparent 36%, rgba(120, 214, 168, 0.12));
     overflow: hidden;
 }
 
@@ -2142,7 +2156,7 @@ footer {
 }
 
 .projects h2 {
-    background: linear-gradient(135deg, #ffffff 0%, #f2dfaa 54%, #b9f0d3 100%);
+    background: linear-gradient(135deg, #ffffff 0%, #baf5ee 54%, #b9f0d3 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -2175,9 +2189,9 @@ footer {
 
 .experience {
     background:
-        linear-gradient(135deg, rgba(9, 11, 16, 0.95), rgba(18, 23, 31, 0.94) 52%, rgba(17, 33, 28, 0.9)),
-        radial-gradient(ellipse at 12% 18%, rgba(215, 181, 109, 0.13), transparent 42%),
-        radial-gradient(ellipse at 90% 82%, rgba(65, 184, 131, 0.12), transparent 44%);
+        linear-gradient(135deg, rgba(7, 26, 43, 0.95), rgba(12, 38, 56, 0.94) 52%, rgba(10, 43, 48, 0.9)),
+        radial-gradient(ellipse at 12% 18%, rgba(97, 223, 203, 0.13), transparent 42%),
+        radial-gradient(ellipse at 90% 82%, rgba(120, 214, 168, 0.12), transparent 44%);
     overflow: hidden;
 }
 
@@ -2237,9 +2251,9 @@ footer {
 .timeline-item:first-child .timeline-content {
     padding: clamp(1.5rem, 3vw, 2.15rem);
     background:
-        linear-gradient(135deg, rgba(215, 181, 109, 0.18), rgba(255, 255, 255, 0.08)),
-        rgba(9, 11, 16, 0.54);
-    border-color: rgba(215, 181, 109, 0.36);
+        linear-gradient(135deg, rgba(97, 223, 203, 0.18), rgba(255, 255, 255, 0.08)),
+        rgba(7, 26, 43, 0.54);
+    border-color: rgba(97, 223, 203, 0.36);
 }
 
 .timeline-content::after {

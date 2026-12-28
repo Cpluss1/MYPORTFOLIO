@@ -46,15 +46,16 @@ hamburger.addEventListener('click', () => {
 
 // Intersection Observer for animations
 const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
+    threshold: 0.14,
+    rootMargin: '0px 0px -40px 0px'
 };
 
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
+            entry.target.style.transform = 'translate3d(0, 0, 0) scale(1)';
+            observer.unobserve(entry.target);
         }
     });
 }, observerOptions);
@@ -62,8 +63,8 @@ const observer = new IntersectionObserver((entries) => {
 // Observe all sections
 document.querySelectorAll('section').forEach(section => {
     section.style.opacity = '0';
-    section.style.transform = 'translateY(30px)';
-    section.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+    section.style.transform = 'translate3d(0, 42px, 0) scale(0.985)';
+    section.style.transition = 'opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1)';
     observer.observe(section);
 });
 
@@ -71,8 +72,8 @@ document.querySelectorAll('section').forEach(section => {
 document.querySelectorAll('.skill-category, .project-card, .timeline-item, .edu-item, .certifications-section li, .contact-info, .contact-form').forEach((item, index) => {
     item.classList.add('reveal-item');
     item.style.opacity = '0';
-    item.style.transform = 'translateY(24px) scale(0.98)';
-    item.style.transition = 'opacity 0.65s ease, transform 0.65s ease';
+    item.style.transform = 'translate3d(0, 32px, 0) scale(0.96)';
+    item.style.transition = 'opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1)';
     item.style.transitionDelay = `${Math.min(index % 6, 5) * 0.07}s`;
     observer.observe(item);
 });
