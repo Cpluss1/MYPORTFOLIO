@@ -16,8 +16,8 @@ img {
 body {
     font-family: 'Poppins', 'Inter', sans-serif;
     line-height: 1.8;
-    color: ##5B1A03;
-    background: linear-gradient(135deg, #EE7022 0%, FFC15C 50%, #2d0052 100%);
+    color: #5B1A03;
+    background: linear-gradient(135deg, #EE7022 0%, #FFC15C 50%, #2d0052 100%);
     min-height: 100vh;
     overflow-x: hidden;
     letter-spacing: 0.3px;
