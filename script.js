@@ -44,39 +44,35 @@ hamburger.addEventListener('click', () => {
     });
 });
 
-// Intersection Observer for animations
-const observerOptions = {
-    threshold: 0.14,
-    rootMargin: '0px 0px -40px 0px'
-};
+// Reveal sections and their content as they enter the viewport.
+const revealTargets = document.querySelectorAll(
+    'section, .skill-category, .project-card, .timeline-item, .edu-item, .certifications-section li, .contact-info, .contact-form'
+);
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translate3d(0, 0, 0) scale(1)';
-            observer.unobserve(entry.target);
-        }
+if (revealTargets.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('motion-ready');
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.14,
+        rootMargin: '0px 0px -40px 0px'
     });
-}, observerOptions);
 
-// Observe all sections
-document.querySelectorAll('section').forEach(section => {
-    section.style.opacity = '0';
-    section.style.transform = 'translate3d(0, 42px, 0) scale(0.985)';
-    section.style.transition = 'opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1)';
-    observer.observe(section);
-});
-
-// Staggered reveal for cards and key content blocks
-document.querySelectorAll('.skill-category, .project-card, .timeline-item, .edu-item, .certifications-section li, .contact-info, .contact-form').forEach((item, index) => {
-    item.classList.add('reveal-item');
-    item.style.opacity = '0';
-    item.style.transform = 'translate3d(0, 32px, 0) scale(0.96)';
-    item.style.transition = 'opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1)';
-    item.style.transitionDelay = `${Math.min(index % 6, 5) * 0.07}s`;
-    observer.observe(item);
-});
+    revealTargets.forEach((item, index) => {
+        item.classList.add('reveal-on-scroll');
+        if (!item.matches('section')) {
+            item.style.setProperty('--reveal-delay', `${(index % 6) * 70}ms`);
+        }
+        revealObserver.observe(item);
+    });
+}
 
 // Send contact form details to WhatsApp
 const contactForm = document.querySelector('.contact-form');

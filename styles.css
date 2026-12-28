@@ -2324,10 +2324,6 @@ footer {
     transform: translateY(-6px);
 }
 
-.reveal-item {
-    will-change: opacity, transform;
-}
-
 @keyframes pageFadeIn {
     from {
         opacity: 0;
@@ -2512,5 +2508,346 @@ section {
         animation-iteration-count: 1 !important;
         scroll-behavior: auto !important;
         transition-duration: 0.001ms !important;
+    }
+}
+
+/* Warm sunrise palette */
+:root {
+    --night: #38241e;
+    --night-2: #573329;
+    --charcoal: #754633;
+    --panel: rgba(255, 249, 242, 0.88);
+    --panel-strong: rgba(255, 252, 248, 0.96);
+    --text-bright: #38241e;
+    --text-soft: #f9e6d5;
+    --text-muted-dark: #725b4f;
+    --champagne: #f2b866;
+    --copper: #c96846;
+    --emerald: #d58a55;
+    --wine: #984b3c;
+    --glass-line: rgba(117, 70, 51, 0.16);
+    --dark-shadow: 0 20px 52px rgba(90, 48, 28, 0.12);
+}
+
+body {
+    color: var(--text-bright);
+    background:
+        radial-gradient(ellipse at 12% 8%, rgba(245, 188, 120, 0.42), transparent 36%),
+        radial-gradient(ellipse at 88% 26%, rgba(214, 125, 86, 0.18), transparent 34%),
+        linear-gradient(125deg, #fff8ef 0%, #f8e7d8 48%, #fff4e8 100%);
+    background-size: 180% 180%;
+    animation: pageFadeIn 0.7s ease-out both, warmCanvas 28s ease-in-out infinite;
+}
+
+@keyframes warmCanvas {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+body::before {
+    background:
+        radial-gradient(ellipse at 18% 24%, rgba(255, 209, 147, 0.22), transparent 42%),
+        radial-gradient(ellipse at 78% 72%, rgba(201, 104, 70, 0.12), transparent 40%);
+    background-size: 100% 100%;
+    opacity: 0.8;
+}
+
+header {
+    background: rgba(56, 36, 30, 0.92);
+    border-bottom-color: rgba(242, 184, 102, 0.34);
+    box-shadow: 0 14px 36px rgba(67, 38, 27, 0.2);
+}
+
+.nav-links a {
+    color: rgba(255, 248, 239, 0.9);
+}
+
+.nav-links a:hover {
+    color: #ffd28b;
+}
+
+.nav-links a::after {
+    background: linear-gradient(90deg, var(--champagne), var(--copper));
+}
+
+.logo img {
+    border-color: rgba(242, 184, 102, 0.42);
+}
+
+.hero {
+    background:
+        radial-gradient(ellipse at 78% 22%, rgba(237, 158, 95, 0.22), transparent 38%),
+        linear-gradient(128deg, #38241e 0%, #573329 58%, #713e30 100%);
+}
+
+.hero::after {
+    background:
+        linear-gradient(110deg, rgba(255, 211, 153, 0.15), transparent 42%),
+        radial-gradient(ellipse at 90% 82%, rgba(201, 104, 70, 0.2), transparent 38%);
+}
+
+.hero h1,
+.projects h2 {
+    background: linear-gradient(130deg, #fffaf3 0%, #ffd99f 52%, #f6b981 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.highlight,
+.skill-category h3,
+.timeline-content h3,
+.education-section h3,
+.certifications-section h3 {
+    background: linear-gradient(115deg, #d77a4e, #f1b85f, #a94e3d);
+    background-size: 220% 220%;
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.hero p {
+    color: #f4dfcf;
+}
+
+.hero p:nth-of-type(1) {
+    color: #ffd28b;
+}
+
+.cta-button {
+    color: #38241e;
+    background: linear-gradient(135deg, #f4c274, #dd8754);
+    box-shadow: 0 15px 34px rgba(180, 95, 58, 0.26);
+}
+
+.cta-button:hover {
+    box-shadow: 0 20px 42px rgba(180, 95, 58, 0.34);
+}
+
+.secondary {
+    color: #fff8ef;
+    border-color: rgba(255, 240, 220, 0.48);
+}
+
+.hero-logo-wrap {
+    border-color: rgba(242, 184, 102, 0.58);
+    background: linear-gradient(145deg, rgba(255, 245, 231, 0.16), rgba(56, 36, 30, 0.42));
+    box-shadow: 0 34px 86px rgba(31, 16, 11, 0.32), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.hero-logo-wrap::before {
+    background: conic-gradient(from 180deg, transparent, rgba(242, 184, 102, 0.5), transparent, rgba(201, 104, 70, 0.34), transparent);
+}
+
+.about,
+.skills,
+.projects,
+.experience,
+.education {
+    color: var(--text-bright);
+    background: linear-gradient(135deg, rgba(255, 250, 244, 0.93), rgba(250, 235, 220, 0.94));
+}
+
+.skills,
+.education {
+    background: linear-gradient(135deg, rgba(248, 232, 215, 0.96), rgba(255, 247, 237, 0.95));
+}
+
+.projects {
+    background:
+        radial-gradient(ellipse at 14% 12%, rgba(244, 194, 116, 0.18), transparent 38%),
+        linear-gradient(135deg, rgba(255, 246, 235, 0.97), rgba(248, 229, 211, 0.97));
+}
+
+.experience {
+    background:
+        radial-gradient(ellipse at 88% 70%, rgba(220, 135, 84, 0.12), transparent 40%),
+        linear-gradient(135deg, rgba(255, 250, 244, 0.96), rgba(247, 231, 215, 0.97));
+}
+
+.about::before,
+.skills::before,
+.projects::before,
+.experience::before,
+.education::before {
+    background:
+        radial-gradient(ellipse at 14% 20%, rgba(239, 177, 105, 0.1), transparent 38%),
+        linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    opacity: 0.65;
+}
+
+.about h2,
+.skills h2,
+.projects h2,
+.experience h2,
+.education h2 {
+    color: #422b21;
+    -webkit-text-fill-color: #422b21;
+    background: none;
+}
+
+.about-text p,
+.timeline-content .date,
+.edu-item p,
+.skill-category li,
+.project-content p,
+.timeline-content li,
+.certifications-section li,
+.contact-info p {
+    color: #725b4f;
+}
+
+.skill-category,
+.project-card,
+.timeline-content,
+.edu-item,
+.certifications-section li,
+.contact-social-links {
+    color: #422b21;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(255, 247, 238, 0.9));
+    border-color: rgba(117, 70, 51, 0.15);
+    box-shadow: 0 18px 42px rgba(105, 62, 39, 0.1);
+}
+
+.skill-category:hover,
+.project-card:hover,
+.timeline-content:hover,
+.edu-item:hover,
+.certifications-section li:hover {
+    background: #fffdf9;
+    border-color: rgba(201, 104, 70, 0.38);
+    box-shadow: 0 24px 48px rgba(105, 62, 39, 0.16);
+}
+
+.skill-category li:hover,
+.timeline-content li:hover,
+.certifications-section li:hover {
+    color: #a64e39;
+}
+
+.timeline::before {
+    background: linear-gradient(to bottom, #f0b660, #c96846, #984b3c);
+}
+
+.timeline-item::before {
+    background: linear-gradient(135deg, #f2b866, #c96846);
+    border-color: #fff8ef;
+}
+
+.timeline-content h4,
+.edu-item h4,
+.project-content h3 {
+    color: #422b21;
+}
+
+.timeline-content .date {
+    color: #a6553c;
+    border-color: rgba(201, 104, 70, 0.22);
+    background: rgba(242, 184, 102, 0.12);
+}
+
+.timeline-content li::before {
+    background: #c96846;
+}
+
+.contact {
+    background:
+        radial-gradient(ellipse at 14% 20%, rgba(231, 154, 93, 0.2), transparent 40%),
+        linear-gradient(130deg, #38241e, #573329 62%, #713e30);
+}
+
+.contact h2 {
+    color: #fff8ef;
+    -webkit-text-fill-color: #fff8ef;
+    background: none;
+}
+
+.contact .contact-info p {
+    color: #f1dccb;
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-social-links {
+    color: #fff8ef;
+    background: rgba(255, 247, 238, 0.08);
+    border-color: rgba(255, 226, 194, 0.22);
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: rgba(255, 235, 216, 0.68);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #f2b866;
+    box-shadow: 0 0 0 4px rgba(242, 184, 102, 0.16);
+}
+
+.contact-social-links a {
+    color: #f9e6d5;
+    border-color: rgba(255, 226, 194, 0.22);
+}
+
+.contact-social-links a:hover {
+    color: #fff8ef;
+    background: rgba(242, 184, 102, 0.18);
+    border-color: rgba(242, 184, 102, 0.45);
+}
+
+footer {
+    color: #f9e6d5;
+    background: #2e1d18;
+    border-top-color: rgba(242, 184, 102, 0.28);
+}
+
+.whatsapp-chat {
+    background: linear-gradient(135deg, #a9553c, #cf8051);
+}
+
+.whatsapp-chat:hover {
+    background: linear-gradient(135deg, #944832, #bd6b43);
+}
+
+::-webkit-scrollbar-track {
+    background: #f7e8d9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #d58a55;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a9553c;
+}
+
+/* Scroll reveals are enabled only when motion is supported and requested. */
+section {
+    animation: none;
+}
+
+.motion-ready .reveal-on-scroll {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0) scale(0.99);
+    transition:
+        opacity 750ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.motion-ready .reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        background: rgba(56, 36, 30, 0.98);
+        border-bottom-color: rgba(242, 184, 102, 0.28);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body {
+        animation: none;
     }
 }
